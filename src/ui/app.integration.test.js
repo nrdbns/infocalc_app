@@ -236,9 +236,10 @@ describe('InfoCalc UI Integration (Selector, Calculator, Result, RTL, Theme)', (
     // Android PdfBridge failure surfaces inline error feedback
     window.InfoCalcBridge = { sharePdf: vi.fn(() => false) };
     root.querySelector('#export-pdf-btn').click();
-    await new Promise((r) => setTimeout(r, 30));
     const pdfErrEl = root.querySelector('#result-action-error');
-    expect(pdfErrEl.classList.contains('hidden')).toBe(false);
+    await vi.waitFor(() => {
+      expect(pdfErrEl.classList.contains('hidden')).toBe(false);
+    });
     expect(pdfErrEl.textContent).toContain('PDF');
     delete window.InfoCalcBridge;
 
