@@ -1,13 +1,12 @@
-import groovy.json.JsonSlurper
-
 apply plugin: 'com.android.application'
 
 def pkgFile = file('../../package.json')
-def pkgVersion = pkgFile.exists() ? new JsonSlurper().parseText(pkgFile.text).version : '1.1.0'
-def semverParts = pkgVersion.tokenize('.').collect { it.toInteger() }
-def computedVersionCode = semverParts.size() >= 3
-    ? semverParts[0] * 10000 + semverParts[1] * 100 + semverParts[2]
-    : 1
+def versionMatch = pkgFile.exists() ? (pkgFile.text =~ /"version"\s*:\s*"(\d+)\.(\d+)\.(\d+)"/) : null
+def hasVersion = versionMatch != null && versionMatch.find()
+def pkgVersion = hasVersion ? "${versionMatch.group(1)}.${versionMatch.group(2)}.${versionMatch.group(3)}" : '1.1.0'
+def computedVersionCode = hasVersion
+    ? versionMatch.group(1).toInteger() * 10000 + versionMatch.group(2).toInteger() * 100 + versionMatch.group(3).toInteger()
+    : 10100
 
 def keystorePropertiesFile = rootProject.file("keystore.properties")
 def keystoreProperties = new Properties()
