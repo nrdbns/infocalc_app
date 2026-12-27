@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="fr" dir="ltr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoCalc — Résultat Annuel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-bg': '#0B0E14',
+        'brand-gold': '#E5A93C',
+        'brand-slate': '#79B8FE',
+        'light-primary': '#7E5700',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E5A93C',
+        'light-on-primary-container': '#5E4000',
+        'light-secondary': '#505F76',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D0E1FB',
+        'light-on-secondary-container': '#54647A',
+        'light-tertiary': '#0B61A2',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F1',
+        'light-surface-container-highest': '#E1E2EB',
+        'light-on-surface': '#191C22',
+        'light-on-surface-variant': '#504535',
+        'light-outline': '#827563',
+        'light-outline-variant': '#D4C4B0',
+        'light-success': '#006E2F',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#6BFF8F',
+        'light-on-success-container': '#002109',
+        'light-warning': '#855300',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDDB8',
+        'light-on-warning-container': '#2A1700',
+        'light-danger': '#B91A24',
+        'light-on-danger': '#FFFFFF',
+        'light-danger-container': '#FFDAD7',
+        'light-on-danger-container': '#410004',
+        'dark-primary': '#FFC665',
+        'dark-on-primary': '#432C00',
+        'dark-primary-container': '#E5A93C',
+        'dark-on-primary-container': '#5E4000',
+        'dark-secondary': '#B7C8E1',
+        'dark-on-secondary': '#213145',
+        'dark-secondary-container': '#3A4A5F',
+        'dark-on-secondary-container': '#A9BAD3',
+        'dark-tertiary': '#AFD2FF',
+        'dark-on-tertiary': '#003258',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B0E14',
+        'dark-on-background': '#E1E2EB',
+        'dark-surface': '#10131A',
+        'dark-surface-container-lowest': '#0B0E14',
+        'dark-surface-container-low': '#191C22',
+        'dark-surface-container': '#1D2026',
+        'dark-surface-container-high': '#272A31',
+        'dark-surface-container-highest': '#32353C',
+        'dark-on-surface': '#E1E2EB',
+        'dark-on-surface-variant': '#D4C4B0',
+        'dark-outline': '#9D8F7C',
+        'dark-outline-variant': '#504535',
+        'dark-success': '#4AE176',
+        'dark-on-success': '#003915',
+        'dark-success-container': '#005321',
+        'dark-on-success-container': '#6BFF8F',
+        'dark-warning': '#FFB95F',
+        'dark-on-warning': '#472A00',
+        'dark-warning-container': '#653E00',
+        'dark-on-warning-container': '#FFDDB8',
+        'dark-danger': '#FFB3AD',
+        'dark-on-danger': '#68000A',
+        'dark-danger-container': '#930013',
+        'dark-on-danger-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'input': '14px',
+        'lg': '18px',
+        'card': '24px',
+        'dock': '30px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'gauge-fill': '700ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'gauge-fill': '80ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'gauge-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes gaugeDraw {
+      from { stroke-dashoffset: 377; }
+      to { stroke-dashoffset: 116; }
+    }
+    .gauge-progress {
+      stroke-dasharray: 377;
+      stroke-dashoffset: 116;
+      animation: gaugeDraw 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="relative min-h-[884px] w-full overflow-x-hidden flex flex-col justify-end md:justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Ambient blurred orbs -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div class="absolute -top-16 start-1/4 w-72 h-72 rounded-full bg-brand-gold/15 blur-3xl"></div>
+      <div class="absolute bottom-1/4 -end-16 w-72 h-72 rounded-full bg-brand-slate/10 blur-3xl"></div>
+    </div>
+
+    <!-- Bottom Sheet / Summary Container -->
+    <div class="relative z-10 w-full max-w-lg md:max-w-2xl mx-auto md:my-gutter-xl rounded-t-card md:rounded-card bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/80 backdrop-blur-2xl border-t md:border border-light-outline-variant/40 dark:border-white/15 px-page-margin pt-gutter-md pb-gutter-xl shadow-2xl flex flex-col gap-gutter-xl">
+      <!-- Sheet Handle -->
+      <div class="flex justify-center md:hidden" aria-hidden="true">
+        <span class="w-12 h-1.5 rounded-full bg-light-outline-variant dark:bg-white/20"></span>
+      </div>
+
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase tracking-wider">Bilan Annuel LMD</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Informatique • L3</h1>
+        </div>
+        <a href="../calculator/Calculator.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Fermer le bilan" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container/80 dark:bg-dark-surface-container/60 backdrop-blur-xl border border-light-outline-variant/40 dark:border-white/10 text-light-on-surface dark:text-dark-on-surface hover:border-brand-gold/50 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+        </a>
+      </header>
+
+      <!-- Circular Animated Gauge -->
+      <section class="flex flex-col items-center gap-gutter-md py-gutter-sm" aria-label="Moyenne annuelle">
+        <div class="relative w-40 h-40 flex items-center justify-center">
+          <svg class="w-40 h-40 -rotate-90" viewBox="0 0 140 140" aria-hidden="true">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFC665"></stop>
+                <stop offset="100%" stop-color="#E5A93C"></stop>
+              </linearGradient>
+            </defs>
+            <circle cx="70" cy="70" r="60" fill="none" stroke="currentColor" stroke-width="10" class="text-light-surface-container-high dark:text-white/10"></circle>
+            <circle cx="70" cy="70" r="60" fill="none" stroke="url(#gaugeGrad)" stroke-width="10" stroke-linecap="round" class="gauge-progress" style="transform-box: fill-box; transform-origin: center;"></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">13.84</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/ 20.00</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-success-container/40 dark:bg-dark-success-container/70 border border-light-success/40 dark:border-dark-success/40 text-light-success dark:text-dark-success">
+            <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider">ADMIS</span>
+          </span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">60 / 60 crédits acquis</span>
+        </div>
+      </section>
+
+      <!-- Breakdown by Semester -->
+      <section class="grid grid-cols-2 gap-gutter-md" aria-label="Détail par semestre">
+        <article class="rounded-card bg-light-surface-container-low/80 dark:bg-dark-surface-container-low/70 border border-light-outline-variant/40 dark:border-white/10 p-gutter-lg flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Semestre 1</span>
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-success dark:text-dark-success">13.84</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">30 / 30 crédits</span>
+        </article>
+        <article class="rounded-card bg-light-surface-container-low/80 dark:bg-dark-surface-container-low/70 border border-light-outline-variant/40 dark:border-white/10 p-gutter-lg flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Semestre 2</span>
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-success dark:text-dark-success">13.84</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">30 / 30 crédits</span>
+        </article>
+      </section>
+
+      <!-- Breakdown by UE -->
+      <section class="rounded-card bg-light-surface-container-low/80 dark:bg-dark-surface-container-low/70 border border-light-outline-variant/40 dark:border-white/10 p-gutter-lg flex flex-col gap-gutter-md" aria-label="Détail par Unité d&#39;Enseignement">
+        <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Unités d&#39;Enseignement (UE)</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant/20 dark:border-white/10">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">UEF 3.1 — Fondamentale</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-success dark:text-dark-success">14.20</span>
+          </div>
+          <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant/20 dark:border-white/10">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">UEM 3.1 — Méthodologie</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-success dark:text-dark-success">13.50</span>
+          </div>
+          <div class="flex items-center justify-between py-gutter-xs">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">UET 3.1 — Transversale</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-success dark:text-dark-success">12.75</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <div class="flex flex-col sm:grid sm:grid-cols-2 gap-gutter-md">
+        <button id="share-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-gradient-to-r from-dark-primary to-brand-gold text-dark-background font-label shadow-lg shadow-brand-gold/25 hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">share</span>
+          <span data-design-text-token="label-lg" id="share-text" class="font-label text-label-lg">Partager le résultat</span>
+        </button>
+
+        <a href="../onboarding-selector/OnboardingSelector.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-surface-container/80 dark:bg-dark-surface-container-high/80 border border-light-outline-variant/40 dark:border-white/10 text-light-on-surface dark:text-dark-on-surface font-label hover:border-brand-gold/50 active:scale-[0.98] transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">restart_alt</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Réinitialiser</span>
+        </a>
+      </div>
+
+      <!-- Footer -->
+      <footer class="text-center">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          © 2026 Developed by nrdbns
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const shareBtn = document.getElementById('share-btn');
+      const shareText = document.getElementById('share-text');
+      shareBtn.addEventListener('click', () => {
+        shareText.textContent = 'Copié !';
+        setTimeout(() => { shareText.textContent = 'Partager résultat'; }, 2000);
+      });
+    })();
+  </script>
+
+
+</body></html>

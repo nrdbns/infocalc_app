@@ -1,0 +1,34 @@
+node_modules/
+dist/
+WebsiteVersion/
+coverage/
+.eslintcache
+
+# Android / Capacitor build & signing
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/keystore.properties
+android/app/google-services.json
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.apk
+*.aab
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Local reference PDFs (not part of app source)
+ficheeees/
+
+# Logs & OS
+*.log
+.DS_Store
