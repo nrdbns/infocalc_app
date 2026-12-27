@@ -26,21 +26,21 @@ export const CYCLES = [
   {
     id: 'licence',
     status: 'available',
-    names: { fr: 'Licence', en: 'Licence', ar: 'ليسانس' }, // TO REVIEW
+    names: { fr: 'Licence', en: 'Licence', ar: 'ليسانس' },
     subtitle: {
       fr: 'L1 • L2 • L3 (180 cr.)',
       en: 'L1 • L2 • L3 (180 cr.)',
-      ar: 'ل1 • ل2 • ل3 (180 رصيد)', // TO REVIEW
+      ar: 'ل1 • ل2 • ل3 (180 رصيد)',
     },
   },
   {
     id: 'master',
     status: 'available',
-    names: { fr: 'Master', en: 'Master', ar: 'ماستر' }, // TO REVIEW
+    names: { fr: 'Master', en: 'Master', ar: 'ماستر' },
     subtitle: {
       fr: 'M1 • M2 (120 cr.)',
       en: 'M1 • M2 (120 cr.)',
-      ar: 'م1 • م2 (120 رصيد)', // TO REVIEW
+      ar: 'م1 • م2 (120 رصيد)',
     },
   },
 ];
@@ -53,13 +53,13 @@ export const SPECIALTIES = [
     names: {
       fr: 'Département d\'Informatique',
       en: 'Computer Science Department',
-      ar: 'قسم الإعلام الآلي', // TO REVIEW
+      ar: 'قسم الإعلام الآلي',
     },
-    shortNames: { fr: 'Informatique', en: 'Computer Science', ar: 'الإعلام الآلي' }, // TO REVIEW
+    shortNames: { fr: 'Informatique', en: 'Computer Science', ar: 'الإعلام الآلي' },
     subtitle: {
       fr: 'Licence L1-L3 • Master IA, SI, ISI',
       en: 'Licence L1-L3 • Master AI, InfoSec, ISI',
-      ar: 'ليسانس ل1-ل3 • ماستر IA, SI, ISI', // TO REVIEW
+      ar: 'ليسانس ل1-ل3 • ماستر IA, SI, ISI',
     },
     cycles: {
       licence: [
@@ -98,7 +98,7 @@ export const SPECIALTIES = [
               names: {
                 fr: 'Intelligence Artificielle',
                 en: 'Artificial Intelligence',
-                ar: 'الذكاء الاصطناعي', // TO REVIEW
+                ar: 'الذكاء الاصطناعي',
               },
               shortName: { fr: 'IA', en: 'AI', ar: 'IA' },
               programId: 'informatique-master-M1-ia',
@@ -109,7 +109,7 @@ export const SPECIALTIES = [
               names: {
                 fr: 'Sécurité Informatique',
                 en: 'Computer Security',
-                ar: 'الأمن المعلوماتي', // TO REVIEW
+                ar: 'الأمن المعلوماتي',
               },
               shortName: { fr: 'Sécurité Info', en: 'Security', ar: 'SI' },
               programId: 'informatique-master-M1-si',
@@ -120,7 +120,7 @@ export const SPECIALTIES = [
               names: {
                 fr: "Ingénierie des Systèmes d'Information",
                 en: 'Information Systems Engineering',
-                ar: 'هندسة أنظمة المعلومات', // TO REVIEW
+                ar: 'هندسة أنظمة المعلومات',
               },
               shortName: { fr: 'ISI', en: 'ISI', ar: 'ISI' },
               programId: 'informatique-master-M1-isi',
@@ -139,7 +139,7 @@ export const SPECIALTIES = [
               names: {
                 fr: 'Intelligence Artificielle',
                 en: 'Artificial Intelligence',
-                ar: 'الذكاء الاصطناعي', // TO REVIEW
+                ar: 'الذكاء الاصطناعي',
               },
               shortName: { fr: 'IA', en: 'AI', ar: 'IA' },
               programId: 'informatique-master-M2-ia',
@@ -150,7 +150,7 @@ export const SPECIALTIES = [
               names: {
                 fr: 'Sécurité Informatique',
                 en: 'Computer Security',
-                ar: 'الأمن المعلوماتي', // TO REVIEW
+                ar: 'الأمن المعلوماتي',
               },
               shortName: { fr: 'Sécurité Info', en: 'Security', ar: 'SI' },
               programId: 'informatique-master-M2-si',
@@ -161,7 +161,7 @@ export const SPECIALTIES = [
               names: {
                 fr: "Ingénierie des Systèmes d'Information",
                 en: 'Information Systems Engineering',
-                ar: 'هندسة أنظمة المعلومات', // TO REVIEW
+                ar: 'هندسة أنظمة المعلومات',
               },
               shortName: { fr: 'ISI', en: 'ISI', ar: 'ISI' },
               programId: 'informatique-master-M2-isi',
@@ -178,10 +178,10 @@ export const SPECIALTIES = [
     names: {
       fr: 'Département de Mathématiques',
       en: 'Mathematics Department',
-      ar: 'قسم الرياضيات', // TO REVIEW
+      ar: 'قسم الرياضيات',
     },
-    shortNames: { fr: 'Mathématiques', en: 'Mathematics', ar: 'الرياضيات' }, // TO REVIEW
-    subtitle: { fr: 'Licence • Master', en: 'Licence • Master', ar: 'ليسانس • ماستر' }, // TO REVIEW
+    shortNames: { fr: 'Mathématiques', en: 'Mathematics', ar: 'الرياضيات' },
+    subtitle: { fr: 'Licence • Master', en: 'Licence • Master', ar: 'ليسانس • ماستر' },
     cycles: { licence: [], master: [] },
   },
   {
@@ -191,13 +191,13 @@ export const SPECIALTIES = [
     names: {
       fr: 'Autres départements',
       en: 'Other departments',
-      ar: 'أقسام أخرى', // TO REVIEW
+      ar: 'أقسام أخرى',
     },
-    shortNames: { fr: 'Autres', en: 'Others', ar: 'أخرى' }, // TO REVIEW
+    shortNames: { fr: 'Autres', en: 'Others', ar: 'أخرى' },
     subtitle: {
       fr: 'Physique • Chimie • Biologie • Génie Civil...',
       en: 'Physics • Chemistry • Biology • Civil Eng...',
-      ar: 'الفيزياء • الكيمياء • البيولوجيا • الهندسة المدنية...', // TO REVIEW
+      ar: 'الفيزياء • الكيمياء • البيولوجيا • الهندسة المدنية...',
     },
     cycles: { licence: [], master: [] },
   },

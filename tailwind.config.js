@@ -1,5 +1,4 @@
 import forms from '@tailwindcss/forms';
-import containerQueries from '@tailwindcss/container-queries';
 
 const DISPLAY_FONT_STACK = ['"Outfit"', '"Cairo"', 'system-ui', 'sans-serif'];
 const UI_FONT_STACK = ['"Manrope"', '"Cairo"', 'system-ui', 'sans-serif'];
@@ -139,20 +138,17 @@ export default {
       },
       transitionDuration: {
         'state-change': '150ms',
-        'surface-enter': '280ms',
         'gauge-fill': '700ms',
       },
       transitionDelay: {
         'state-change': '0ms',
-        'surface-enter': '0ms',
         'gauge-fill': '80ms',
       },
       transitionTimingFunction: {
         'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
         'gauge-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },
-  plugins: [forms, containerQueries],
+  plugins: [forms],
 };
