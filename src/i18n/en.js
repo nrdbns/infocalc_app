@@ -87,4 +87,14 @@ export default {
   cancelReset: 'Cancel',
   shareSummaryTitle: 'InfoCalc — {program} Summary',
   shareSummaryLine: 'Annual average: {avg}/20 | Credits: {earned}/{total} | Verdict: {verdict}',
+
+  // Updates
+  updateAvailableTitle: 'Update available',
+  updateVersionBadge: 'Version {version}',
+  updateDefaultSummary: 'A new version of InfoCalc is available on GitHub.',
+  updateAction: 'Update',
+  updateLater: 'Later',
+  whatsNewTitle: "What's New",
+  whatsNewSubtitle: 'Updated to version {version}',
+  whatsNewClose: 'Got it',
 };

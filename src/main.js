@@ -34,6 +34,7 @@ import { runViewTransition } from './ui/shared.js';
 import { createSelectScreen } from './ui/select.js';
 import { createCalculatorScreen } from './ui/calculator.js';
 import { createResultScreen } from './ui/result.js';
+import { initStartupUpdates } from './updates/startupUpdates.js';
 
 const appEl = document.getElementById('app');
 
@@ -136,6 +137,7 @@ function renderCurrentRoute() {
 
 window.addEventListener('hashchange', renderCurrentRoute);
 renderCurrentRoute();
+initStartupUpdates();
 
 // Register Service Worker only on web/PWA (Capacitor native bundles dist/ locally)
 if (!window.Capacitor?.isNativePlatform?.()) {

@@ -1,4 +1,11 @@
+import groovy.json.JsonSlurper
+
 apply plugin: 'com.android.application'
+
+def pkgFile = rootProject.file('../package.json')
+def pkg = new JsonSlurper().parseText(pkgFile.text)
+def semverParts = pkg.version.tokenize('.').collect { it.toInteger() }
+def computedVersionCode = semverParts[0] * 10000 + semverParts[1] * 100 + semverParts[2]
 
 def keystorePropertiesFile = rootProject.file("keystore.properties")
 def keystoreProperties = new Properties()
@@ -13,8 +20,8 @@ android {
         applicationId "com.nrdbns.infocalc"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "1.1.0"
+        versionCode computedVersionCode
+        versionName pkg.version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

@@ -8,6 +8,7 @@ const STORAGE_KEYS = {
   theme: 'infocalc.theme',
   lastProgram: 'infocalc.lastProgram',
   programs: 'infocalc.programs',
+  lastSeenVersion: 'infocalc.lastSeenVersion',
 };
 
 const memoryFallback = new Map();
@@ -116,4 +117,14 @@ export function clearProgramState(programId) {
   const all = readAllPrograms();
   delete all[programId];
   writeRaw(STORAGE_KEYS.programs, JSON.stringify(all));
+}
+
+export function loadLastSeenVersion() {
+  return readRaw(STORAGE_KEYS.lastSeenVersion);
+}
+
+export function saveLastSeenVersion(version) {
+  if (version) {
+    writeRaw(STORAGE_KEYS.lastSeenVersion, String(version));
+  }
 }

@@ -88,4 +88,14 @@ export default {
   shareSummaryTitle: 'InfoCalc — Bilan {program}',
   shareSummaryLine:
     'Moyenne annuelle : {avg}/20 | Crédits : {earned}/{total} | Verdict : {verdict}',
+
+  // Updates
+  updateAvailableTitle: 'Nouvelle version disponible',
+  updateVersionBadge: 'Version {version}',
+  updateDefaultSummary: 'Une nouvelle version d’InfoCalc est disponible sur GitHub.',
+  updateAction: 'Mettre à jour',
+  updateLater: 'Plus tard',
+  whatsNewTitle: 'Nouveautés',
+  whatsNewSubtitle: 'Mis à jour vers la version {version}',
+  whatsNewClose: 'Compris',
 };

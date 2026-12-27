@@ -3,6 +3,7 @@ dist/
 WebsiteVersion/
 coverage/
 .eslintcache
+.vscode/
 
 # Android / Capacitor build & signing
 android/.gradle/
