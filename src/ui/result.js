@@ -191,7 +191,8 @@ export function createResultScreen({
             ${result.semesters
               .map((sem, idx) => {
                 const label = formatSemesterLabel(sem, idx);
-                const accent = idx === 0 ? 'border-t-2 border-t-brand-slate' : 'border-t-2 border-t-brand-teal';
+                const accent =
+                  idx === 0 ? 'border-t-2 border-t-brand-slate' : 'border-t-2 border-t-brand-teal';
                 return `
                   <button
                     type="button"
@@ -221,7 +222,9 @@ export function createResultScreen({
 
           <div class="flex flex-col gap-gutter-lg">
             ${program.semesters
-              .map((semDef, sIdx) => renderSemesterTranscriptHtml(semDef, result.semesters[sIdx], sIdx))
+              .map((semDef, sIdx) =>
+                renderSemesterTranscriptHtml(semDef, result.semesters[sIdx], sIdx)
+              )
               .join('')}
           </div>
 

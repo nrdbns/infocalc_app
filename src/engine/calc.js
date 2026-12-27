@@ -84,7 +84,12 @@ export function getActiveWeightKeys(module, tpEnabled = false) {
 /**
  * Calculates average and pass status for a single module.
  */
-export function calculateModule(module, moduleGrades = {}, tpEnabled = false, config = CYCLE_CONFIG.licence) {
+export function calculateModule(
+  module,
+  moduleGrades = {},
+  tpEnabled = false,
+  config = CYCLE_CONFIG.licence
+) {
   const weights = getActiveWeights(module, tpEnabled);
   const keys = getActiveWeightKeys(module, tpEnabled);
 
@@ -156,7 +161,12 @@ export function calculateUE(ue, gradesMap = {}, tpEnabledMap = {}, config = CYCL
  * Calculates semester average, pass status, and earned credits.
  * If semester average >= 10, all semester credits are earned.
  */
-export function calculateSemester(semester, gradesMap = {}, tpEnabledMap = {}, config = CYCLE_CONFIG.licence) {
+export function calculateSemester(
+  semester,
+  gradesMap = {},
+  tpEnabledMap = {},
+  config = CYCLE_CONFIG.licence
+) {
   const ues = semester.ues.map((ue) => calculateUE(ue, gradesMap, tpEnabledMap, config));
 
   const totalCoef = ues.reduce((acc, ue) => acc + ue.totalCoef, 0);
@@ -171,9 +181,7 @@ export function calculateSemester(semester, gradesMap = {}, tpEnabledMap = {}, c
   const average = hasGrades ? round2(rawAverage) : null;
   const passed = hasGrades ? average >= config.passAverage : false;
 
-  const resolvedUes = passed
-    ? ues.map((ue) => ({ ...ue, earnedCredits: ue.totalCredits }))
-    : ues;
+  const resolvedUes = passed ? ues.map((ue) => ({ ...ue, earnedCredits: ue.totalCredits })) : ues;
 
   const earnedCredits = !hasGrades
     ? 0
@@ -217,8 +225,7 @@ export function calculateProgram(program, state = {}, options = {}) {
   let verdict = 'pending';
 
   if (hasAllSemesters) {
-    rawAnnualAverage =
-      semesters.reduce((acc, s) => acc + s.rawAverage, 0) / semesters.length;
+    rawAnnualAverage = semesters.reduce((acc, s) => acc + s.rawAverage, 0) / semesters.length;
     annualAverage = round2(rawAnnualAverage);
 
     if (annualAverage >= config.passAverage) {

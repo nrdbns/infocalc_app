@@ -1,7 +1,8 @@
 export default {
   appName: 'InfoCalc',
   systemBadge: 'Système LMD Algérie',
-  heroSubtitle: 'Une application pensée pour aider les étudiants algériens à calculer leurs moyennes semestrielles, crédits UE et bilan annuel LMD avec précision — rapide, claire et 100% hors ligne.',
+  heroSubtitle:
+    'Une application pensée pour aider les étudiants algériens à calculer leurs moyennes semestrielles, crédits UE et bilan annuel LMD avec précision — rapide, claire et 100% hors ligne.',
   homeTagOffline: '100% Hors ligne',
   homeTagExact: 'Calcul LMD exact',
   homeTagPdf: 'Relevé PDF',
@@ -63,7 +64,8 @@ export default {
   annualAverageLabel: 'Moyenne annuelle',
   creditsAcquired: '{earned} / {total} crédits acquis',
   creditsShort: '{earned} / {total} crédits',
-  pendingHint: 'Saisissez au moins une note dans chacun des deux semestres pour calculer la moyenne annuelle et le verdict.',
+  pendingHint:
+    'Saisissez au moins une note dans chacun des deux semestres pour calculer la moyenne annuelle et le verdict.',
   semesterBreakdownLabel: 'Détail par semestre',
   modifyLabel: 'Modifier',
   moduleCol: 'MODULE',
@@ -84,5 +86,6 @@ export default {
   confirmReset: 'Confirmer',
   cancelReset: 'Annuler',
   shareSummaryTitle: 'InfoCalc — Bilan {program}',
-  shareSummaryLine: 'Moyenne annuelle : {avg}/20 | Crédits : {earned}/{total} | Verdict : {verdict}',
+  shareSummaryLine:
+    'Moyenne annuelle : {avg}/20 | Crédits : {earned}/{total} | Verdict : {verdict}',
 };

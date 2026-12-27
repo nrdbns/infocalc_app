@@ -14,8 +14,10 @@ for (const [filePath, mod] of Object.entries(programModules)) {
   if (
     program?.id &&
     Array.isArray(program.semesters) &&
-    program.semesters.some((sem) =>
-      Array.isArray(sem.ues) && sem.ues.some((ue) => Array.isArray(ue.modules) && ue.modules.length > 0)
+    program.semesters.some(
+      (sem) =>
+        Array.isArray(sem.ues) &&
+        sem.ues.some((ue) => Array.isArray(ue.modules) && ue.modules.length > 0)
     )
   ) {
     PROGRAMS[program.id] = program;
@@ -51,7 +53,7 @@ export const SPECIALTIES = [
     status: 'available',
     icon: 'terminal',
     names: {
-      fr: 'Département d\'Informatique',
+      fr: "Département d'Informatique",
       en: 'Computer Science Department',
       ar: 'قسم الإعلام الآلي',
     },
@@ -232,13 +234,38 @@ export function getYears(cycleId, specialtyId) {
   }
   return cycleId === 'master'
     ? [
-        { id: 'M1', status: 'coming_soon', names: { fr: 'M1', en: 'M1', ar: 'م1' }, semestersLabel: 'S1 • S2' },
-        { id: 'M2', status: 'coming_soon', names: { fr: 'M2', en: 'M2', ar: 'م2' }, semestersLabel: 'S3 • S4' },
+        {
+          id: 'M1',
+          status: 'coming_soon',
+          names: { fr: 'M1', en: 'M1', ar: 'م1' },
+          semestersLabel: 'S1 • S2',
+        },
+        {
+          id: 'M2',
+          status: 'coming_soon',
+          names: { fr: 'M2', en: 'M2', ar: 'م2' },
+          semestersLabel: 'S3 • S4',
+        },
       ]
     : [
-        { id: 'L1', status: 'coming_soon', names: { fr: 'L1', en: 'L1', ar: 'ل1' }, semestersLabel: 'S1 • S2' },
-        { id: 'L2', status: 'coming_soon', names: { fr: 'L2', en: 'L2', ar: 'ل2' }, semestersLabel: 'S3 • S4' },
-        { id: 'L3', status: 'coming_soon', names: { fr: 'L3', en: 'L3', ar: 'ل3' }, semestersLabel: 'S5 • S6' },
+        {
+          id: 'L1',
+          status: 'coming_soon',
+          names: { fr: 'L1', en: 'L1', ar: 'ل1' },
+          semestersLabel: 'S1 • S2',
+        },
+        {
+          id: 'L2',
+          status: 'coming_soon',
+          names: { fr: 'L2', en: 'L2', ar: 'ل2' },
+          semestersLabel: 'S3 • S4',
+        },
+        {
+          id: 'L3',
+          status: 'coming_soon',
+          names: { fr: 'L3', en: 'L3', ar: 'ل3' },
+          semestersLabel: 'S5 • S6',
+        },
       ];
 }
 

@@ -34,7 +34,9 @@ export function buildShareText(result, programTitle) {
   for (let i = 0; i < result.semesters.length; i++) {
     const sem = result.semesters[i];
     const semLabel = formatSemesterLabel(sem, i);
-    lines.push(`${semLabel}: ${formatAvg(sem.average)}/20 (${sem.earnedCredits}/${sem.totalCredits})`);
+    lines.push(
+      `${semLabel}: ${formatAvg(sem.average)}/20 (${sem.earnedCredits}/${sem.totalCredits})`
+    );
   }
   return lines.join('\n');
 }
@@ -52,9 +54,7 @@ export function buildPdfTitle(ctx) {
     ? pdfSafeName(ctx.specialty.shortNames ?? ctx.specialty.names, '')
     : '';
   const yearName = ctx.year ? pdfSafeName(ctx.year.names, '') : '';
-  const trackName = ctx.track
-    ? pdfSafeName(ctx.track.shortName ?? ctx.track.names, '')
-    : '';
+  const trackName = ctx.track ? pdfSafeName(ctx.track.shortName ?? ctx.track.names, '') : '';
   const cycleLabel = ctx.cycle ? pdfSafeName(ctx.cycle.names, 'Licence') : 'Licence';
   return [cycleLabel, specName, yearName, trackName].filter(Boolean).join(' • ') || ctx.program.id;
 }
@@ -67,7 +67,6 @@ export async function generatePdfDoc(ctx, result) {
   const pageH = doc.internal.pageSize.getHeight();
   const margin = 14;
   const contentW = pageW - margin * 2;
-  let y = 0;
 
   const titleStr = buildPdfTitle(ctx);
   const dateStr = new Date().toLocaleDateString('fr-FR');
@@ -102,7 +101,7 @@ export async function generatePdfDoc(ctx, result) {
   doc.text(dateStr, pageW - margin, 15, { align: 'right' });
   doc.text('Systeme LMD Algerie', pageW - margin, 23, { align: 'right' });
 
-  y = 40;
+  let y = 40;
 
   const verdictInfo =
     result.verdict === 'admis'
@@ -217,7 +216,9 @@ export async function generatePdfDoc(ctx, result) {
         ? `(${ueDef.type}) ${ueDef.id} — ${pdfSafeName(ueDef.name, ueDef.id)}`
         : `(${ueDef.type}) ${ueDef.id}`;
       doc.text(ueName.slice(0, 62), margin + 3.5, y + 5.1);
-      doc.text(`${ueRes.earnedCredits}/${ueRes.totalCredits}`, pageW - margin - 44, y + 5.1, { align: 'right' });
+      doc.text(`${ueRes.earnedCredits}/${ueRes.totalCredits}`, pageW - margin - 44, y + 5.1, {
+        align: 'right',
+      });
       doc.text('-', pageW - margin - 24, y + 5.1, { align: 'right' });
       doc.text(formatAvg(ueRes.average), pageW - margin - 3, y + 5.1, { align: 'right' });
       y += 8;

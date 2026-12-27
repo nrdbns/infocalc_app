@@ -224,7 +224,8 @@ export function renderYearsPageHtml({ state, resolvedProgramId, ctaText, theme, 
             ${licenceYears
               .map((year) => {
                 const selectable = isYearSelectable(year);
-                const selected = selectable && state.cycleId === 'licence' && year.id === state.yearId;
+                const selected =
+                  selectable && state.cycleId === 'licence' && year.id === state.yearId;
                 return `
                   <button
                     type="button"
@@ -280,8 +281,11 @@ export function renderYearsPageHtml({ state, resolvedProgramId, ctaText, theme, 
               ${masterTracks
                 .map((track) => {
                   const trSelectable = isTrackSelectable(track);
-                  const trSelected = trSelectable && state.cycleId === 'master' && state.trackId === track.id;
-                  const shortText = track.shortName ? localizeName(track.shortName) : track.id.toUpperCase();
+                  const trSelected =
+                    trSelectable && state.cycleId === 'master' && state.trackId === track.id;
+                  const shortText = track.shortName
+                    ? localizeName(track.shortName)
+                    : track.id.toUpperCase();
                   return `
                     <button
                       type="button"
@@ -321,7 +325,8 @@ export function renderYearsPageHtml({ state, resolvedProgramId, ctaText, theme, 
             ${masterYears
               .map((year) => {
                 const selectable = isYearSelectable(year);
-                const selected = selectable && state.cycleId === 'master' && year.id === state.yearId;
+                const selected =
+                  selectable && state.cycleId === 'master' && year.id === state.yearId;
                 return `
                   <button
                     type="button"

@@ -8,8 +8,16 @@ describe('Grade input validation', () => {
   it('accepts empty, integers, dots, commas, and up to 2 decimals within 0..20', () => {
     expect(validateGradeInput('')).toEqual({ valid: true, isEmpty: true, normalized: '' });
     expect(validateGradeInput('14')).toEqual({ valid: true, isEmpty: false, normalized: '14' });
-    expect(validateGradeInput('14.25')).toEqual({ valid: true, isEmpty: false, normalized: '14.25' });
-    expect(validateGradeInput('14,75')).toEqual({ valid: true, isEmpty: false, normalized: '14,75' });
+    expect(validateGradeInput('14.25')).toEqual({
+      valid: true,
+      isEmpty: false,
+      normalized: '14.25',
+    });
+    expect(validateGradeInput('14,75')).toEqual({
+      valid: true,
+      isEmpty: false,
+      normalized: '14,75',
+    });
     expect(validateGradeInput('0')).toEqual({ valid: true, isEmpty: false, normalized: '0' });
     expect(validateGradeInput('20')).toEqual({ valid: true, isEmpty: false, normalized: '20' });
     expect(validateGradeInput('12.')).toEqual({ valid: true, isEmpty: false, normalized: '12.' });

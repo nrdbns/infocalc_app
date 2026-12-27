@@ -3,7 +3,11 @@ import { t } from '../i18n/i18n.js';
 import { escapeHtml, cssEscape } from './shared.js';
 
 const VALID_TYPING_RE = /^\d*(?:[.,]\d{0,2})?$/;
-const VALID_BORDER_CLASSES = ['border-light-outline-variant/50', 'dark:border-white/10', 'focus:ring-2'];
+const VALID_BORDER_CLASSES = [
+  'border-light-outline-variant/50',
+  'dark:border-white/10',
+  'focus:ring-2',
+];
 const INVALID_BORDER_CLASSES = [
   'border-light-danger',
   'dark:border-dark-danger',
@@ -163,7 +167,8 @@ export function bindGradeInputs({
       if (e.key === 'ArrowRight') {
         const atEnd =
           input.selectionStart === null ||
-          (input.selectionStart === input.value.length && input.selectionEnd === input.value.length);
+          (input.selectionStart === input.value.length &&
+            input.selectionEnd === input.value.length);
         if (atEnd && currentIdx + 1 < visibleInputs.length) {
           e.preventDefault();
           visibleInputs[currentIdx + 1].focus();
@@ -174,8 +179,7 @@ export function bindGradeInputs({
 
       if (e.key === 'ArrowLeft') {
         const atStart =
-          input.selectionStart === null ||
-          (input.selectionStart === 0 && input.selectionEnd === 0);
+          input.selectionStart === null || (input.selectionStart === 0 && input.selectionEnd === 0);
         if (atStart && currentIdx - 1 >= 0) {
           e.preventDefault();
           visibleInputs[currentIdx - 1].focus();

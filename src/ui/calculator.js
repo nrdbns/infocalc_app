@@ -1,8 +1,4 @@
-import {
-  getActiveWeightKeys,
-  calculateProgram,
-  formatAvg,
-} from '../engine/calc.js';
+import { getActiveWeightKeys, calculateProgram, formatAvg } from '../engine/calc.js';
 import { getProgramContext } from '../data/registry.js';
 import { loadProgramState, saveProgramState } from '../store.js';
 import { t, localizeName } from '../i18n/i18n.js';
@@ -20,11 +16,7 @@ import {
   formatSemesterLabel,
   ueTypeStyle,
 } from './shared.js';
-import {
-  validateGradeInput,
-  renderInputsGridHtml,
-  bindGradeInputs,
-} from './calculatorInputs.js';
+import { validateGradeInput, renderInputsGridHtml, bindGradeInputs } from './calculatorInputs.js';
 
 export { validateGradeInput };
 
@@ -41,7 +33,9 @@ export function createCalculatorScreen({
 
   const { program, cycle } = ctx;
   let activeSemIndex =
-    Number.isInteger(initialSemIndex) && initialSemIndex >= 0 && initialSemIndex < program.semesters.length
+    Number.isInteger(initialSemIndex) &&
+    initialSemIndex >= 0 &&
+    initialSemIndex < program.semesters.length
       ? initialSemIndex
       : 0;
   const expandedUes = new Set();
@@ -96,7 +90,8 @@ export function createCalculatorScreen({
       const nextSemAvgStr = formatAvg(semRes.average);
 
       if (semCreditsEl.textContent !== nextCreditsStr) semCreditsEl.textContent = nextCreditsStr;
-      if (semCreditsTotalEl.textContent !== nextCreditsTotalStr) semCreditsTotalEl.textContent = nextCreditsTotalStr;
+      if (semCreditsTotalEl.textContent !== nextCreditsTotalStr)
+        semCreditsTotalEl.textContent = nextCreditsTotalStr;
       if (semAvgEl.textContent !== nextSemAvgStr) semAvgEl.textContent = nextSemAvgStr;
 
       const boxCls = `rounded-card border p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-xs transition-colors duration-state-change ${getSummaryBoxClasses(semRes)}`;

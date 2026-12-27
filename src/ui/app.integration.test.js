@@ -275,7 +275,9 @@ describe('InfoCalc UI Integration (Selector, Calculator, Result, RTL, Theme)', (
     root.querySelector('#reset-btn').click();
     expect(root.querySelector('[role="alertdialog"]')).not.toBeNull();
     root.querySelector('#cancel-reset-btn').click();
-    expect(Object.keys(loadProgramState('informatique-licence-L1').grades).length).toBeGreaterThan(0);
+    expect(Object.keys(loadProgramState('informatique-licence-L1').grades).length).toBeGreaterThan(
+      0
+    );
 
     root.querySelector('#reset-btn').click();
     root.querySelector('#confirm-reset-btn').click();

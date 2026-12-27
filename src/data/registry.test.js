@@ -31,18 +31,34 @@ describe('Curriculum registry', () => {
     expect(resolveProgramId('licence', 'informatique', 'L2')).toBe('informatique-licence-L2');
     expect(resolveProgramId('licence', 'informatique', 'L3')).toBe('informatique-licence-L3-si');
 
-    expect(resolveProgramId('master', 'informatique', 'M1', 'ia')).toBe('informatique-master-M1-ia');
-    expect(resolveProgramId('master', 'informatique', 'M2', 'ia')).toBe('informatique-master-M2-ia');
-    expect(resolveProgramId('master', 'informatique', 'M1', 'si')).toBe('informatique-master-M1-si');
-    expect(resolveProgramId('master', 'informatique', 'M2', 'si')).toBe('informatique-master-M2-si');
-    expect(resolveProgramId('master', 'informatique', 'M1', 'isi')).toBe('informatique-master-M1-isi');
-    expect(resolveProgramId('master', 'informatique', 'M2', 'isi')).toBe('informatique-master-M2-isi');
+    expect(resolveProgramId('master', 'informatique', 'M1', 'ia')).toBe(
+      'informatique-master-M1-ia'
+    );
+    expect(resolveProgramId('master', 'informatique', 'M2', 'ia')).toBe(
+      'informatique-master-M2-ia'
+    );
+    expect(resolveProgramId('master', 'informatique', 'M1', 'si')).toBe(
+      'informatique-master-M1-si'
+    );
+    expect(resolveProgramId('master', 'informatique', 'M2', 'si')).toBe(
+      'informatique-master-M2-si'
+    );
+    expect(resolveProgramId('master', 'informatique', 'M1', 'isi')).toBe(
+      'informatique-master-M1-isi'
+    );
+    expect(resolveProgramId('master', 'informatique', 'M2', 'isi')).toBe(
+      'informatique-master-M2-isi'
+    );
 
     expect(resolveProgramId('master', 'informatique', 'M1', 'unknown')).toBeNull();
     expect(resolveProgramId('licence', 'mathematiques', 'L1')).toBeNull();
 
     expect(getTracks('licence', 'informatique', 'L3')).toEqual([]);
-    expect(getTracks('master', 'informatique', 'M1').map((tr) => tr.id)).toEqual(['ia', 'si', 'isi']);
+    expect(getTracks('master', 'informatique', 'M1').map((tr) => tr.id)).toEqual([
+      'ia',
+      'si',
+      'isi',
+    ]);
 
     const masterYears = getYears('master', 'informatique');
     expect(masterYears.every((y) => isYearSelectable(y))).toBe(true);

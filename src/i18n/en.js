@@ -1,7 +1,8 @@
 export default {
   appName: 'InfoCalc',
   systemBadge: 'Algerian LMD System',
-  heroSubtitle: 'Built to help Algerian university students calculate semester averages, unit credits, and annual LMD results effortlessly — fast, clear, and 100% offline.',
+  heroSubtitle:
+    'Built to help Algerian university students calculate semester averages, unit credits, and annual LMD results effortlessly — fast, clear, and 100% offline.',
   homeTagOffline: '100% Offline',
   homeTagExact: 'Exact LMD Rules',
   homeTagPdf: 'PDF Transcript',
@@ -63,7 +64,8 @@ export default {
   annualAverageLabel: 'Annual average',
   creditsAcquired: '{earned} / {total} credits earned',
   creditsShort: '{earned} / {total} credits',
-  pendingHint: 'Enter at least one grade in both semesters to compute the annual average and verdict.',
+  pendingHint:
+    'Enter at least one grade in both semesters to compute the annual average and verdict.',
   semesterBreakdownLabel: 'Breakdown by semester',
   modifyLabel: 'Edit',
   moduleCol: 'MODULE',

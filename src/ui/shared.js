@@ -105,17 +105,20 @@ export function ueTypeStyle(type) {
   switch (type) {
     case 'UEF':
       return {
-        badge: 'bg-brand-gold/20 text-light-primary dark:text-dark-primary border border-brand-gold/30',
+        badge:
+          'bg-brand-gold/20 text-light-primary dark:text-dark-primary border border-brand-gold/30',
         accent: 'border-s-4 border-s-brand-gold',
       };
     case 'UEM':
       return {
-        badge: 'bg-brand-slate/20 text-light-secondary dark:text-dark-secondary border border-brand-slate/30',
+        badge:
+          'bg-brand-slate/20 text-light-secondary dark:text-dark-secondary border border-brand-slate/30',
         accent: 'border-s-4 border-s-brand-slate',
       };
     case 'UED':
       return {
-        badge: 'bg-brand-violet/20 text-light-tertiary dark:text-dark-tertiary border border-brand-violet/30',
+        badge:
+          'bg-brand-violet/20 text-light-tertiary dark:text-dark-tertiary border border-brand-violet/30',
         accent: 'border-s-4 border-s-brand-violet',
       };
     case 'UET':

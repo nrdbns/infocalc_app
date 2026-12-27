@@ -183,7 +183,7 @@ describe('LMD Calculation Engine', () => {
   it('gives DETTES when annual average < 10 and annual credits >= 30', () => {
     const grades = {
       ...fillAllModules(L1, 10, ['S1']), // 30 credits, avg 10
-      ...fillAllModules(L1, 8, ['S2']),  // 0 credits, avg 8
+      ...fillAllModules(L1, 8, ['S2']), // 0 credits, avg 8
     };
     const result = calculateProgram(L1, { grades });
 

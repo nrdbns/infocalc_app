@@ -1,0 +1,9 @@
+node_modules/
+dist/
+WebsiteVersion/
+coverage/
+android/
+package-lock.json
+ficheeees/
+src/data/informatique/
+
