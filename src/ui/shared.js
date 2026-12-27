@@ -2,6 +2,27 @@ import { icons } from './icons.js';
 import { t, getLang, localizeName } from '../i18n/i18n.js';
 import { getSemesterNumber } from '../engine/calc.js';
 
+export const ICON_BTN_CLASSES =
+  'inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-white/10 text-light-on-surface dark:text-dark-on-surface hover:border-brand-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold transition-colors duration-state-change';
+
+export function cssEscape(value) {
+  if (typeof globalThis.CSS?.escape === 'function') {
+    return globalThis.CSS.escape(value);
+  }
+  return String(value).replace(/[^a-zA-Z0-9_-]/g, '\\$&');
+}
+
+export function bindUtilityControls(container, { onCycleLang, onToggleTheme, onRefresh }) {
+  container.querySelector('[data-action="cycle-lang"]')?.addEventListener('click', () => {
+    onCycleLang();
+    onRefresh();
+  });
+  container.querySelector('[data-action="toggle-theme"]')?.addEventListener('click', () => {
+    onToggleTheme();
+    onRefresh();
+  });
+}
+
 export function formatSemesterLabel(sem, fallbackIndex = 0) {
   const num = getSemesterNumber(sem, fallbackIndex);
   return t('semesterTab', { n: num });
@@ -35,7 +56,7 @@ export function renderUtilityControls(theme) {
         type="button"
         data-action="cycle-lang"
         aria-label="${escapeHtml(t('switchLangLabel'))}"
-        class="inline-flex items-center justify-center px-gutter-md min-h-[44px] min-w-[44px] rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-white/10 text-light-on-surface dark:text-dark-on-surface hover:border-brand-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold transition-colors duration-state-change"
+        class="${ICON_BTN_CLASSES} px-gutter-md"
       >
         <span class="font-label text-label-sm leading-none">${escapeHtml(lang)}</span>
       </button>
@@ -44,7 +65,7 @@ export function renderUtilityControls(theme) {
         type="button"
         data-action="toggle-theme"
         aria-label="${escapeHtml(t('switchThemeLabel'))}"
-        class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-white/10 text-light-on-surface dark:text-dark-on-surface hover:border-brand-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold transition-colors duration-state-change"
+        class="${ICON_BTN_CLASSES}"
       >
         ${isDark ? icons.sun('w-5 h-5') : icons.moon('w-5 h-5')}
       </button>
