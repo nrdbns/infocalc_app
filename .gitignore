@@ -21,6 +21,7 @@ android/app/google-services.json
 *.key
 *.apk
 *.aab
+*.zip
 
 # Secrets & environment
 .env

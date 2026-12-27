@@ -1,0 +1,38 @@
+name: Bug Report
+description: Report an incorrect calculation, UI bug, or PDF export issue.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android APK
+        - Web / PWA (Chrome / Safari / Desktop)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App Version
+      placeholder: e.g. 1.1.0
+    validations:
+      required: true
+  - type: input
+    id: program
+    attributes:
+      label: Program / Year / Track
+      placeholder: e.g. Informatique L2, Master M1 IA
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and the steps to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What average, credit count, verdict, or behavior did you expect?

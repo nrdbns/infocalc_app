@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Download Latest Release
+    url: https://github.com/nrdbns/infocalc_app/releases/latest
+    about: Download the latest Android APK or standalone Web PWA package.
+  - name: Open Web App (PWA)
+    url: https://nrdbns.github.io/infocalc_app/
+    about: Use InfoCalc directly in your browser or install it on iPhone/Desktop.

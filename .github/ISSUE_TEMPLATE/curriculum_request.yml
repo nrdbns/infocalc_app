@@ -1,0 +1,26 @@
+name: Request or Update a Curriculum
+description: Request support for a new department, year, or Master specialty, or report an official syllabus change.
+title: "[Curriculum]: "
+labels: ["curriculum"]
+body:
+  - type: input
+    id: department
+    attributes:
+      label: Department / University
+      placeholder: e.g. Mathématiques, Génie Civil, UMMTO
+    validations:
+      required: true
+  - type: input
+    id: cycle_year
+    attributes:
+      label: Cycle, Year, and Specialty
+      placeholder: e.g. Licence L1-L3, Master M1/M2
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Syllabus (Canevas) Details
+      description: List the modules, coefficients, credits, and evaluation weights (Examen / TD / TP / CC / Jury) or attach the official syllabus PDF.
+    validations:
+      required: true

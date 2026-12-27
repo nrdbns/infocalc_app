@@ -15,8 +15,8 @@
     "web:build": "vite build --outDir WebsiteVersion --emptyOutDir",
     "web:preview": "vite preview --outDir WebsiteVersion",
     "apk:sync": "npm run build && npx cap sync android",
-    "apk:build": "npm run build && npx cap sync android && JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=$HOME/Android/Sdk ./android/gradlew -p android assembleDebug && cp android/app/build/outputs/apk/debug/app-debug.apk ./InfoCalc.apk",
-    "apk:release": "npm run build && npx cap sync android && JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=$HOME/Android/Sdk ./android/gradlew -p android assembleRelease && cp android/app/build/outputs/apk/release/app-release.apk ./InfoCalc-release.apk"
+    "apk:build": "npm run build && npx cap sync android && JAVA_HOME=${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-amd64} ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk} ./android/gradlew -p android assembleDebug && cp android/app/build/outputs/apk/debug/app-debug.apk ./InfoCalc.apk",
+    "apk:release": "npm run build && npx cap sync android && JAVA_HOME=${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-amd64} ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk} ./android/gradlew -p android assembleRelease && cp android/app/build/outputs/apk/release/app-release.apk ./InfoCalc-release.apk"
   },
   "devDependencies": {
     "@capacitor/android": "^9.2.0",
