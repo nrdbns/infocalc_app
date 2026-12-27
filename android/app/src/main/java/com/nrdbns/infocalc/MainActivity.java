@@ -21,14 +21,14 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Hide bottom navigation bar cleanly while keeping adjustResize working for soft keyboard
+        // Hide bottom navigation bar cleanly while keeping adjustResize working for
+        // soft keyboard
         WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
-        WindowInsetsControllerCompat controller =
-            WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(),
+                getWindow().getDecorView());
         if (controller != null) {
             controller.setSystemBarsBehavior(
-                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-            );
+                    WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
             controller.hide(WindowInsetsCompat.Type.navigationBars());
         }
 
@@ -45,8 +45,8 @@ public class MainActivity extends BridgeActivity {
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) {
-            WindowInsetsControllerCompat controller =
-                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+            WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(),
+                    getWindow().getDecorView());
             if (controller != null) {
                 controller.hide(WindowInsetsCompat.Type.navigationBars());
             }
@@ -68,10 +68,9 @@ public class MainActivity extends BridgeActivity {
                 }
 
                 Uri uri = FileProvider.getUriForFile(
-                    MainActivity.this,
-                    getPackageName() + ".fileprovider",
-                    outFile
-                );
+                        MainActivity.this,
+                        getPackageName() + ".fileprovider",
+                        outFile);
 
                 Intent intent = new Intent(Intent.ACTION_SEND);
                 intent.setType("application/pdf");

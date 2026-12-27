@@ -233,6 +233,15 @@ describe('InfoCalc UI Integration (Selector, Calculator, Result, RTL, Theme)', (
     // Export PDF button is enabled when all fields are filled
     expect(root.querySelector('#export-pdf-btn').disabled).toBe(false);
 
+    // Android PdfBridge failure surfaces inline error feedback
+    window.InfoCalcBridge = { sharePdf: vi.fn(() => false) };
+    root.querySelector('#export-pdf-btn').click();
+    await new Promise((r) => setTimeout(r, 30));
+    const pdfErrEl = root.querySelector('#result-action-error');
+    expect(pdfErrEl.classList.contains('hidden')).toBe(false);
+    expect(pdfErrEl.textContent).toContain('PDF');
+    delete window.InfoCalcBridge;
+
     // Partial/empty grades keep Export PDF disabled
     const partialResult = createResultScreen({
       programId: 'informatique-licence-L3-si',

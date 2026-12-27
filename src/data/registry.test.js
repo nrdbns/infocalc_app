@@ -9,7 +9,7 @@ import {
   resolveProgramId,
   getProgramContext,
 } from './registry.js';
-import { setLang, getDir, t } from '../i18n/i18n.js';
+import { setLang, getDir, t, localizeName } from '../i18n/i18n.js';
 import { loadProgramState, saveProgramState, clearProgramState } from '../store.js';
 
 describe('Curriculum registry', () => {
@@ -111,5 +111,28 @@ describe('i18n and store', () => {
       grades: {},
       tpEnabled: {},
     });
+  });
+
+  it('falls back cleanly on localizeName and malformed JSON in localStorage', () => {
+    setLang('ar');
+    expect(localizeName({ fr: 'Algèbre', en: 'Algebra' }, 'Fallback')).toBe('Algèbre');
+    expect(localizeName({ en: 'Algebra' }, 'Fallback')).toBe('Algebra');
+    expect(localizeName(null, 'Fallback')).toBe('Fallback');
+
+    const originalWindow = globalThis.window;
+    try {
+      globalThis.window = {
+        localStorage: {
+          getItem: () => '{broken-json',
+          setItem: () => {},
+        },
+      };
+      expect(loadProgramState('informatique-licence-L1')).toEqual({
+        grades: {},
+        tpEnabled: {},
+      });
+    } finally {
+      globalThis.window = originalWindow;
+    }
   });
 });
