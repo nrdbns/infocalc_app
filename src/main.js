@@ -30,6 +30,7 @@ import {
 import { setLang, cycleNextLang, getLang } from './i18n/i18n.js';
 import { hasProgramData } from './data/registry.js';
 import { parseHash, navigateTo } from './router.js';
+import { runViewTransition } from './ui/shared.js';
 import { createSelectScreen } from './ui/select.js';
 import { createCalculatorScreen } from './ui/calculator.js';
 import { createResultScreen } from './ui/result.js';
@@ -61,21 +62,20 @@ function cycleLang() {
 let hasRenderedOnce = false;
 
 function renderWithTransition(fn) {
-  const useTransition = hasRenderedOnce && typeof document.startViewTransition === 'function';
+  const useTransition = hasRenderedOnce;
   hasRenderedOnce = true;
   if (useTransition) {
-    try {
-      document.startViewTransition(fn);
-      return;
-    } catch {
-      // Fallback to immediate render if View Transition fails
-    }
+    runViewTransition(fn);
+    return;
   }
   fn();
 }
 
 function renderCurrentRoute() {
-  if (!appEl) return;
+  if (!appEl) {
+    console.warn('Missing #app root element; cannot mount InfoCalc.');
+    return;
+  }
   const { view, programId, semIndex } = parseHash();
 
   if (view === 'calc' && programId && hasProgramData(programId)) {

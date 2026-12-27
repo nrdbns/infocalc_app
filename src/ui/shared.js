@@ -12,6 +12,18 @@ export function cssEscape(value) {
   return String(value).replace(/[^a-zA-Z0-9_-]/g, '\\$&');
 }
 
+export function runViewTransition(fn) {
+  if (typeof document !== 'undefined' && typeof document.startViewTransition === 'function') {
+    try {
+      document.startViewTransition(fn);
+      return;
+    } catch (err) {
+      console.warn('View transition failed, rendering immediately:', err);
+    }
+  }
+  fn();
+}
+
 export function bindUtilityControls(container, { onCycleLang, onToggleTheme, onRefresh }) {
   container.querySelector('[data-action="cycle-lang"]')?.addEventListener('click', () => {
     onCycleLang();

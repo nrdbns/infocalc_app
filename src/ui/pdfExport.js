@@ -47,6 +47,18 @@ function pdfSafeName(nameObj, fallback) {
   return localizeName(nameObj, fallback);
 }
 
+export function buildPdfTitle(ctx) {
+  const specName = ctx.specialty
+    ? pdfSafeName(ctx.specialty.shortNames ?? ctx.specialty.names, '')
+    : '';
+  const yearName = ctx.year ? pdfSafeName(ctx.year.names, '') : '';
+  const trackName = ctx.track
+    ? pdfSafeName(ctx.track.shortName ?? ctx.track.names, '')
+    : '';
+  const cycleLabel = ctx.cycle ? pdfSafeName(ctx.cycle.names, 'Licence') : 'Licence';
+  return [cycleLabel, specName, yearName, trackName].filter(Boolean).join(' • ') || ctx.program.id;
+}
+
 export async function generatePdfDoc(ctx, result) {
   const { program } = ctx;
   const { jsPDF } = await import('jspdf');
@@ -57,12 +69,7 @@ export async function generatePdfDoc(ctx, result) {
   const contentW = pageW - margin * 2;
   let y = 0;
 
-  const specName = ctx.specialty
-    ? pdfSafeName(ctx.specialty.shortNames ?? ctx.specialty.names, '')
-    : '';
-  const yearName = ctx.year ? pdfSafeName(ctx.year.names, '') : '';
-  const cycleLabel = ctx.cycle ? pdfSafeName(ctx.cycle.names, 'Licence') : 'Licence';
-  const titleStr = [cycleLabel, specName, yearName].filter(Boolean).join(' • ') || program.id;
+  const titleStr = buildPdfTitle(ctx);
   const dateStr = new Date().toLocaleDateString('fr-FR');
 
   // Deep obsidian header banner + gold accent bar
@@ -267,9 +274,8 @@ export async function exportProgramPdf(ctx, result) {
   if (typeof window !== 'undefined' && window.InfoCalcBridge?.sharePdf) {
     const dataUri = doc.output('datauristring');
     const base64 = dataUri.split(',')[1];
-    if (base64 && window.InfoCalcBridge.sharePdf(base64, fileName)) {
-      return 'exported';
-    }
+    const ok = Boolean(base64 && window.InfoCalcBridge.sharePdf(base64, fileName));
+    return ok ? 'exported' : 'error';
   }
 
   const blob = doc.output('blob');

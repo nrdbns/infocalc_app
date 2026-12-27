@@ -8,7 +8,7 @@ import {
   getProgramContext,
 } from '../data/registry.js';
 import { t, localizeName } from '../i18n/i18n.js';
-import { bindUtilityControls } from './shared.js';
+import { bindUtilityControls, runViewTransition } from './shared.js';
 import {
   renderDepartmentCardsHtml,
   renderDepartmentsPageHtml,
@@ -263,8 +263,8 @@ export function createSelectScreen({
       }
     };
 
-    if (pageChanged && typeof document.startViewTransition === 'function') {
-      document.startViewTransition(run);
+    if (pageChanged) {
+      runViewTransition(run);
     } else {
       run();
     }

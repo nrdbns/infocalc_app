@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { validateGradeInput } from './calculator.js';
+import { buildPdfTitle } from './pdfExport.js';
+import { getProgramContext } from '../data/registry.js';
 import { parseHash } from '../router.js';
 
 describe('Grade input validation', () => {
@@ -42,5 +44,12 @@ describe('Hash router', () => {
       semIndex: null,
     });
     expect(parseHash('')).toEqual({ view: null, programId: null, semIndex: null });
+  });
+});
+
+describe('PDF title formatting', () => {
+  it('includes Master track name in PDF header title', () => {
+    const ctx = getProgramContext('informatique-master-M2-ia');
+    expect(buildPdfTitle(ctx)).toBe('Master • Informatique • M2 • IA');
   });
 });

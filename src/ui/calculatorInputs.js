@@ -3,6 +3,14 @@ import { t } from '../i18n/i18n.js';
 import { escapeHtml, cssEscape } from './shared.js';
 
 const VALID_TYPING_RE = /^\d*(?:[.,]\d{0,2})?$/;
+const VALID_BORDER_CLASSES = ['border-light-outline-variant/50', 'dark:border-white/10', 'focus:ring-2'];
+const INVALID_BORDER_CLASSES = [
+  'border-light-danger',
+  'dark:border-dark-danger',
+  'ring-2',
+  'ring-light-danger/30',
+  'dark:ring-dark-danger/30',
+];
 
 export const WEIGHT_ACCENTS = {
   ex: {
@@ -106,38 +114,19 @@ export function bindGradeInputs({
       const draftKey = `${modId}:${key}`;
       const validation = validateGradeInput(input.value);
 
+      const accent = WEIGHT_ACCENTS[key] ?? WEIGHT_ACCENTS.ex;
+      const focusClasses = accent.focus.split(' ');
+
       if (!validation.valid) {
         invalidDrafts.set(draftKey, input.value);
         input.setAttribute('aria-invalid', 'true');
-        input.classList.remove(
-          'border-light-outline-variant/40',
-          'dark:border-white/10',
-          'focus:border-brand-gold',
-          'focus:ring-brand-gold/40'
-        );
-        input.classList.add(
-          'border-light-danger',
-          'dark:border-dark-danger',
-          'ring-2',
-          'ring-light-danger/30',
-          'dark:ring-dark-danger/30'
-        );
+        input.classList.remove(...VALID_BORDER_CLASSES, ...focusClasses);
+        input.classList.add(...INVALID_BORDER_CLASSES);
       } else {
         invalidDrafts.delete(draftKey);
         input.setAttribute('aria-invalid', 'false');
-        input.classList.remove(
-          'border-light-danger',
-          'dark:border-dark-danger',
-          'ring-2',
-          'ring-light-danger/30',
-          'dark:ring-dark-danger/30'
-        );
-        input.classList.add(
-          'border-light-outline-variant/40',
-          'dark:border-white/10',
-          'focus:border-brand-gold',
-          'focus:ring-brand-gold/40'
-        );
+        input.classList.remove(...INVALID_BORDER_CLASSES);
+        input.classList.add(...VALID_BORDER_CLASSES, ...focusClasses);
 
         if (!programState.grades[modId]) {
           programState.grades[modId] = {};

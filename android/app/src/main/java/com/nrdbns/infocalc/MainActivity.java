@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Base64;
+import android.util.Log;
 import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
@@ -83,6 +84,7 @@ public class MainActivity extends BridgeActivity {
                 startActivity(chooser);
                 return true;
             } catch (Exception e) {
+                Log.e("InfoCalc", "Failed to share PDF", e);
                 return false;
             }
         }

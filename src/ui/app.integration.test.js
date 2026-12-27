@@ -136,6 +136,17 @@ describe('InfoCalc UI Integration (Selector, Calculator, Result, RTL, Theme)', (
     firstInput.dispatchEvent(new Event('input'));
     expect(errEl.classList.contains('hidden')).toBe(true);
 
+    // TD input keeps its slate focus accent after invalid -> valid recovery
+    const tdInput = root.querySelector('.grade-input[data-weight-key="td"]');
+    tdInput.value = '22';
+    tdInput.dispatchEvent(new Event('input'));
+    expect(tdInput.classList.contains('border-light-danger')).toBe(true);
+    tdInput.value = '12';
+    tdInput.dispatchEvent(new Event('input'));
+    expect(tdInput.classList.contains('focus:border-brand-slate')).toBe(true);
+    tdInput.value = '10';
+    tdInput.dispatchEvent(new Event('input'));
+
     firstInput.focus();
     firstInput.setSelectionRange(firstInput.value.length, firstInput.value.length);
     firstInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));

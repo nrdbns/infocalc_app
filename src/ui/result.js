@@ -34,16 +34,37 @@ export function createResultScreen({
   let showCopied = false;
   let pdfReadyTimeout = null;
   let showPdfReady = false;
+  let isExportingPdf = false;
+  let actionError = '';
+
+  function showActionError(container, message) {
+    actionError = message;
+    const errEl = container.querySelector('#result-action-error');
+    if (errEl) {
+      errEl.textContent = message;
+      errEl.classList.toggle('hidden', !message);
+    }
+  }
+
+  function setPdfButtonState(container, { loading = false, ready = false, enabled = true } = {}) {
+    isExportingPdf = loading;
+    showPdfReady = ready;
+    const btn = container.querySelector('#export-pdf-btn');
+    const label = container.querySelector('#pdf-text');
+    if (btn) {
+      btn.disabled = !enabled || loading;
+      btn.setAttribute('aria-busy', loading ? 'true' : 'false');
+    }
+    if (label) {
+      label.textContent = loading ? t('pdfGenerating') : ready ? t('pdfExported') : t('exportPdf');
+    }
+  }
 
   function markPdfReady(container) {
-    showPdfReady = true;
-    const label = container.querySelector('#pdf-text');
-    if (label) label.textContent = t('pdfExported');
+    setPdfButtonState(container, { loading: false, ready: true, enabled: true });
     if (pdfReadyTimeout) clearTimeout(pdfReadyTimeout);
     pdfReadyTimeout = setTimeout(() => {
-      showPdfReady = false;
-      const el = container.querySelector('#pdf-text');
-      if (el) el.textContent = t('exportPdf');
+      setPdfButtonState(container, { loading: false, ready: false, enabled: true });
     }, 2200);
   }
 
@@ -242,7 +263,8 @@ export function createResultScreen({
               <button
                 id="export-pdf-btn"
                 type="button"
-                ${allFieldsFilled ? '' : 'disabled aria-disabled="true"'}
+                ${allFieldsFilled && !isExportingPdf ? '' : 'disabled aria-disabled="true"'}
+                aria-busy="${isExportingPdf ? 'true' : 'false'}"
                 class="col-span-2 sm:col-span-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full font-label focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold transition-transform duration-state-change ${
                   allFieldsFilled
                     ? 'bg-gradient-to-r from-dark-primary to-brand-gold text-dark-background hover:opacity-95 active:scale-[0.98]'
@@ -251,7 +273,7 @@ export function createResultScreen({
               >
                 ${icons.filePdf('w-5 h-5')}
                 <span id="pdf-text" class="font-label text-label-lg">
-                  ${escapeHtml(showPdfReady ? t('pdfExported') : t('exportPdf'))}
+                  ${escapeHtml(isExportingPdf ? t('pdfGenerating') : showPdfReady ? t('pdfExported') : t('exportPdf'))}
                 </span>
               </button>
 
@@ -282,6 +304,9 @@ export function createResultScreen({
                   </p>`
                 : ''
             }
+            <p id="result-action-error" role="alert" class="${actionError ? '' : 'hidden '}text-center font-label text-label-sm text-light-danger dark:text-dark-danger">
+              ${escapeHtml(actionError)}
+            </p>
           </div>
 
           ${renderFooter()}
@@ -321,14 +346,28 @@ export function createResultScreen({
     });
 
     container.querySelector('#export-pdf-btn')?.addEventListener('click', async () => {
-      if (!allFieldsFilled) return;
-      const status = await exportProgramPdf(ctx, result);
-      if (status === 'exported') {
-        markPdfReady(container);
+      if (!allFieldsFilled || isExportingPdf) return;
+      showActionError(container, '');
+      setPdfButtonState(container, { loading: true, ready: false, enabled: true });
+      try {
+        const status = await exportProgramPdf(ctx, result);
+        if (status === 'exported') {
+          markPdfReady(container);
+        } else if (status === 'error') {
+          setPdfButtonState(container, { loading: false, ready: false, enabled: true });
+          showActionError(container, t('pdfExportError'));
+        } else {
+          setPdfButtonState(container, { loading: false, ready: false, enabled: true });
+        }
+      } catch (err) {
+        console.error('PDF export failed:', err);
+        setPdfButtonState(container, { loading: false, ready: false, enabled: true });
+        showActionError(container, t('pdfExportError'));
       }
     });
 
     container.querySelector('#share-btn')?.addEventListener('click', async () => {
+      showActionError(container, '');
       const text = buildShareText(result, programTitle);
       if (navigator.share) {
         try {
@@ -343,7 +382,11 @@ export function createResultScreen({
       }
 
       try {
-        await copyToClipboard(text);
+        const copied = await copyToClipboard(text);
+        if (!copied) {
+          showActionError(container, t('shareError'));
+          return;
+        }
         showCopied = true;
         const shareTextEl = container.querySelector('#share-text');
         if (shareTextEl) shareTextEl.textContent = t('copied');
@@ -353,8 +396,9 @@ export function createResultScreen({
           const el = container.querySelector('#share-text');
           if (el) el.textContent = t('shareResult');
         }, 2000);
-      } catch {
-        // Ignore clipboard errors gracefully
+      } catch (err) {
+        console.error('Share/clipboard copy failed:', err);
+        showActionError(container, t('shareError'));
       }
     });
 
