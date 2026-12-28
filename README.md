@@ -16,11 +16,10 @@ InfoCalc is an offline-first Android app and Progressive Web App (PWA) for calcu
 
 ### iPhone, iPad & Desktop (Web App / PWA)
 
-- **Open online**: [https://nrdbns.github.io/infocalc_app/](https://nrdbns.github.io/infocalc_app/)
+- **Open online**: [https://infocalclmd.vercel.app/](https://infocalclmd.vercel.app/)
   - **iPhone / iPad (Safari)**: tap **Share** → **Add to Home Screen**.
   - **Desktop / Android Chrome / Edge**: click **Install** in the address bar or browser menu.
   - Once installed, the app runs offline via its Service Worker cache.
-- **Self-host / Offline Archive**: download `InfoCalc-web-*.zip` from [GitHub Releases](https://github.com/nrdbns/infocalc_app/releases/latest) and deploy the extracted files to any static host (Cloudflare Pages, Netlify, Vercel, or GitHub Pages).
 
 ## Features & LMD Calculation Rules
 
